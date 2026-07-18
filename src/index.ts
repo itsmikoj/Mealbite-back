@@ -1,15 +1,22 @@
-import express from "express";
-import dotenv from "dotenv";
+import app from "./app";
+import { env } from "@core/config/env";
 
-dotenv.config();
-
-const app = express();
-
-app.get("/", (_req, res) => {
-  res.send("Hello, World!");
+const server = app.listen(env.port, () => {
+    console.log(`Server is running on port ${env.port}`);
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {	
-  console.log(`Server is running on port ${PORT}`);
-});
+const gracefulShutdown = (signal: string) => {
+    console.log(`\n${signal} received. Starting graceful shutdown...`);
+    server.close(() => {
+        console.log("Server closed");
+        process.exit(0);
+    });
+
+    setTimeout(() => {
+        console.error("Forced shutdown due to timeout");
+        process.exit(1);
+    }, 10000);
+};
+
+process.on("SIGTERM", () => gracefulShutdown("SIGTERM"));
+process.on("SIGINT", () => gracefulShutdown("SIGINT"));
