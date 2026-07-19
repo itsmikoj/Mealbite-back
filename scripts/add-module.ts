@@ -68,7 +68,7 @@ const ${kebab}Router = Router();
 
 ${kebab}Router.get("/", ${pascal}Controller.list);
 
-export { ${kebab}Router as ${kebab}Route };
+export default ${kebab}Router;
 `;
 
 // Write files
@@ -81,8 +81,8 @@ writeFileSync(join(modulePath, `${kebab}.route.ts`), routeContent);
 const routesPath = join(process.cwd(), "src", "routes.ts");
 const routesContent = readFileSync(routesPath, "utf-8");
 
-const importLine = `import { ${kebab}Route } from "@modules/${kebab}/${kebab}.route";`;
-const routeLine = `router.use("/${kebab}", ${kebab}Route);`;
+const importLine = `import ${kebab}Router from "@modules/${kebab}/${kebab}.route";`;
+const routeLine = `router.use("/${kebab}", ${kebab}Router);`;
 
 // Find the last import line
 const lines = routesContent.split("\n");

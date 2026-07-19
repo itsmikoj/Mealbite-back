@@ -9,4 +9,4 @@ const authRouter = Router();
 authRouter.post("/login", authRateLimit, validate(loginSchema), AuthController.login);
 authRouter.post("/register", authRateLimit, validate(registerSchema), AuthController.register);
 
-export { authRouter as authRoute };
+export default authRouter;
