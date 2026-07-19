@@ -1,7 +1,9 @@
+import { Profile } from "../../../generated/prisma/browser";
 import { BaseRepository } from "./base.repository";
+export type { Profile } from "../../../generated/prisma/client";
 
 export class ProfileRepository extends BaseRepository {
-    async findById(id: string) {
+    async findById(id: string): Promise<Profile | null> {
         return this.prisma.profile.findUnique({
             where: { id },
         });

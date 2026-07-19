@@ -1,4 +1,4 @@
-export const AI_MODEL = "gpt-4o";
+export const AI_MODEL = "gpt-4.1-nano-2025-04-14";
 
 export const RATE_LIMIT = {
 	general: {

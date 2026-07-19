@@ -5,7 +5,7 @@ import { ProfileRepository } from "@lib/database/repositories/profile.repository
 
 const profileRepository = new ProfileRepository();
 
-export async function auth(req: Request, _res: Response, next: NextFunction): Promise<void> {
+export async function authenticate(req: Request, _res: Response, next: NextFunction): Promise<void> {
     const token = req.headers.authorization?.replace("Bearer ", "");
 
     if (!token) {
