@@ -3,6 +3,7 @@ import { env } from "@core/config/env";
 import { AI_MODEL } from "@core/config/constants";
 import { AIServiceInterface, MealPlanInput, MealPlanOutput } from "../ai.interface";
 import { buildMealPlanPrompt } from "../prompts/mealplan.prompt";
+import { MEAL_PLAN_JSON_SCHEMA } from "../schemas/mealplan.schema";
 
 export class OpenAIProvider implements AIServiceInterface {
 	private client: OpenAI;
@@ -18,7 +19,7 @@ export class OpenAIProvider implements AIServiceInterface {
 			const completion = await this.client.chat.completions.create({
 				model: AI_MODEL,
 				messages: [{ role: "user", content: prompt }],
-				response_format: { type: "json_object" },
+				response_format: { type: "json_schema", json_schema: MEAL_PLAN_JSON_SCHEMA },
 			});
 
 			const content = completion.choices[0]?.message?.content;
